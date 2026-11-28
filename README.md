@@ -23,6 +23,7 @@ Después de realizar las operaciones, el sistema verifica el resultado de una su
 |---------|-------|-------------|
 | v1.0 | 19/11/2026 | Documentación inicial: descripción, análisis, implementación en MIPS (`proyecto03.s`) y capturas en Mipsy Web. |
 | v1.1 | 26/11/2026 | Actualización de la documentación: formatos R, I y J, datapath y hazards del pipeline. |
+| v1.2 | 28/11/2026 | Modelos de ejecución (secuencial y segmentado de 5 etapas), clasificación de riesgos (RAW, WAR, WAW, RAR, estructural y control) y evaluación de estrategias de solución. |
 
 ### v1.1 – Cambios (26/11/2026)
 
@@ -38,6 +39,17 @@ Después de realizar las operaciones, el sistema verifica el resultado de una su
 - Fila 8 de hazards (`addi $t1` → `sw`): el forwarding del dato es EX→EX, con MEM/WB→MEM como alternativa según el diseño.
 - Columna "Operación requerida" renombrada a "Registros fuente / destino".
 - Título "Identificación…", párrafos vacíos y anchos de tabla.
+
+
+### v1.2 – Cambios (28/11/2026)
+
+**Agregado**
+- Modelos de ejecución (Tabla 4): tiempos por etapa (IF 200, ID 100, EX 200, MEM 200, WB 100 ps) y supuestos de lectura/escritura de registros (escritura en la 1.ª mitad del ciclo, lectura en la 2.ª).
+- Escenario A (secuencial no segmentado, 800 ps por instrucción) y escenarios B–E (segmentado de 5 etapas) sobre la traza de 23 instrucciones ejecutadas.
+- Clasificación de riesgos (Tabla 5): RAW, WAR, WAW, RAR, estructural y de control, indicando cuáles son hazards reales en un pipeline en orden.
+- Estrategias de solución (Tabla 6): stall, forwarding, separación de memorias, flush y renombramiento de registros (solo como análisis).
+- Resultados (Tabla 7, Figuras 3 y 4): A = 18 400 ps; B (ideal) = 5 400 ps; C (solo stall) = 9 200 ps; D (forwarding + stall + flush, memorias separadas) = 6 000 ps; E (D con memoria unificada) = 6 200 ps.
+- Entradas nuevas en el índice y un párrafo adicional en las conclusiones.
 
 
 ### Referencias utilizadas
