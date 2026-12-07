@@ -24,6 +24,7 @@ Después de realizar las operaciones, el sistema verifica el resultado de una su
 | v1.0 | 19/11/2026 | Documentación inicial: descripción, análisis, implementación en MIPS (`proyecto03.s`) y capturas en Mipsy Web. |
 | v1.1 | 26/11/2026 | Actualización de la documentación: formatos R, I y J, datapath y hazards del pipeline. |
 | v1.2 | 28/11/2026 | Modelos de ejecución (secuencial y segmentado de 5 etapas), clasificación de riesgos (RAW, WAR, WAW, RAR, estructural y control) y evaluación de estrategias de solución. |
+| v1.3 | 07/12/2026 | Localidad temporal y espacial: accesos a memoria de datos y direcciones efectivas, registros de uso repetido, categorización de los patrones de acceso y análisis de caché (mapeo directo, asociativo por conjuntos y completamente asociativo). |
 
 ### v1.1 – Cambios (26/11/2026)
 
@@ -52,16 +53,24 @@ Después de realizar las operaciones, el sistema verifica el resultado de una su
 - Entradas nuevas en el índice y un párrafo adicional en las conclusiones.
 
 
+### v1.3 – Cambios (07/12/2026)
+
+**Agregado**
+- Instrucciones que acceden a la memoria de datos y sus direcciones efectivas (Tabla 8, Figura 5), con `.data` desde `0x10010000`:
+  - `lw $t2, 0($s6)` → `0x10010000` (`produccion`).
+  - `lw $t9, 0($s7)` → `0x10010018` (`registro`).
+  - `sw $t1, 0($s0)` → `0x10010030` (`estado`).
+- Registros de uso repetido (Tabla 9, Figura 6): `$t2`, `$t3`, `$at`, `$zero` y `$t4` concentran 28 de los 48 accesos al banco de registros (58 %).
+- Categorización de los patrones de acceso según localidad temporal y espacial, distinguiendo memoria de instrucciones, memoria de datos y banco de registros (Tabla 10).
+- Análisis de caché de 4 líneas con bloques de 16, 32 y 64 B en mapeo directo, asociativo por conjuntos (2 vías) y completamente asociativo (Tablas 11 y 12): datos 0/3, 1/3 y 2/3 aciertos; instrucciones 16/23, 19/23 y 21/23.
+- Tres entradas nuevas en el índice y un párrafo adicional en las conclusiones.
+
+
+
 ### Referencias utilizadas
 
-1. Hennessy, J. L., & Patterson, D. A. (2017). *Computer architecture: A quantitative approach* (6th ed.). Morgan Kaufmann.
+1. insou22. (n.d.). *Mipsy* [Software]. GitHub. https://github.com/insou22/mipsy
 
-2. insou22. (n.d.). *mipsy: A MIPS32 emulator, written in Rust*. GitHub. https://github.com/insou22/mipsy
+2. Patterson, D. A., & Hennessy, J. L. (2021). *Computer organization and design: The hardware/software interface* (6th ed.). Morgan Kaufmann.
 
-3. Patterson, D. A., & Hennessy, J. L. (2013). *Computer organization and design: The hardware/software interface* (5th ed.). Morgan Kaufmann.
-
-4. School of Computer Science and Engineering, University of New South Wales. (n.d.). *MIPS instruction set*. https://cgi.cse.unsw.edu.au/~cs1521/26T1/resources/mips-guide.html
-
-
-
-6. Tanenbaum, A. S., & Austin, T. (2012). *Structured computer organization* (6th ed.). Pearson.
+3. School of Computer Science and Engineering, University of New South Wales. (n.d.). *MIPS instruction set*. COMP1521 Computer Systems Fundamentals. https://cgi.cse.unsw.edu.au/~cs1521/26T1/resources/mips-guide.html
